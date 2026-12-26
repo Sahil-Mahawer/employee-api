@@ -30,7 +30,7 @@ pipeline {
 
             steps{
                 bat '''
-                    docker rm -f deployment-demo 2>NUL
+                    docker rm -f deployment-demo-container 2>NUL
                     docker run -d -p 7070:7070 --name deployment-demo-container deployment-demo:%BUILD_NUMBER%
                     '''
 
