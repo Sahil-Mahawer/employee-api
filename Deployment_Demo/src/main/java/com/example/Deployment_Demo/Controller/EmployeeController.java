@@ -10,6 +10,6 @@ public class EmployeeController {
 
     @GetMapping("/employees")
     public String getEmployees() {
-        return "Employee API is working!";
+        return "Employee  API is working!";
     }
 }

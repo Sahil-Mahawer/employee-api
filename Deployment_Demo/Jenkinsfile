@@ -26,7 +26,7 @@ pipeline {
                }
            }
 
-        stage('Run Container'){
+        stage('Run conainer'){
 
             steps{
                 bat '''
