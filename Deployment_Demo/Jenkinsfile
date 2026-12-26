@@ -10,26 +10,28 @@ pipeline {
             }
         }
 
-        stage('Build and Test'){
-
-            steps{
-                bat 'mvnw.cmd clean verify'
+     stage('Build and Test') {
+                steps {
+                    dir('Deployment_Demo') {
+                        bat 'call mvnw.cmd clean verify'
+                    }
+                }
             }
-        }
 
-        stage('Build docker image'){
-
-            steps{
-                bat 'docker build -t deployment-demo:%BUILD_NUMBER%'
-            }
-        }
+         stage('Build Docker Image') {
+               steps {
+                   dir('Deployment_Demo') {
+                       bat 'docker build -t deployment-demo:%BUILD_NUMBER% .'
+                   }
+               }
+           }
 
         stage('Run Container'){
 
             steps{
                 bat '''
                     docker rm -f deployment-demo 2>NUL
-                    docker run -d -p 7070:7070 --name deployment-demo-container:%BUILD_NUMBER%
+                    docker run -d -p 7070:7070 --name deployment-demo-container deployment-demo:%BUILD_NUMBER%
                     '''
 
 
